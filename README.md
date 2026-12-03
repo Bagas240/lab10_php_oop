@@ -2,79 +2,14 @@
 
 | Identitas | Keterangan |
 | :--- | :--- |
-| **Nama** | `[Isi Nama Lengkap Anda]` |
-| **NIM** | `[Isi NIM Anda]` |
-| **Kelas** | `[Isi Kelas Anda]` |
-| **Dosen Pengampu** | `[Isi Nama Dosen Pengampu]` |
+| **Nama** | `Bagas arya Ramadhan` |
+| **NIM** | `312510328` |
+| **Kelas** | `i251D` |
+| **Dosen Pengampu** | `Agung Nugroho, S.Kom., M.Kom., S.Kom., M. Kom` |
 | **Mata Kuliah** | Pemrograman Web |
 
 ---
 
-## 1. Deskripsi Project
-
-Project **`lab10_php_oop`** merupakan implementasi lengkap **Praktikum 10: PHP OOP dan Framework Modular**, mulai dari pengenalan konsep OOP (*class*, *object*, *property*, *method*, *constructor*, *visibility*, dan `$this`), pembangunan *class library* (`Form` dan `Database`), integrasi form dengan MySQLi *prepared statement*, kerangka aplikasi modular dengan *front controller* dan *routing whitelist*, hingga pengerjaan seluruh latihan (Latihan 1–3), tugas integrasi CRUD (`artikel` & `kategori`), latihan pengayaan (`Produk`), serta jawaban pertanyaan pemahaman.
-
----
-
-## 2. Kebutuhan Perangkat
-
-- **Web Server & PHP:** Apache (XAMPP / Laragon) dengan modul `mod_rewrite` aktif dan PHP
-- **Database:** MySQL / MariaDB
-- **Browser:** Google Chrome / Mozilla Firefox / Microsoft Edge
-- **Code Editor:** Visual Studio Code
-
----
-
-## 3. Struktur Folder
-
-```text
-lab10_php_oop/
-├── .htaccess                  # Aturan URL rewrite pada Apache
-├── config.php                 # Konfigurasi koneksi database MySQL
-├── index.php                  # Front controller & pengelola routing whitelist
-├── database.sql               # Skema database latihan_oop (tabel users, kategori, artikel)
-├── koneksi.php                # Script uji koneksi database
-├── mobil.php                  # Praktik class Mobil dan object independen
-├── form_input.php             # Implementasi form dinamis menggunakan class Form
-├── tambah_pengguna.php        # Integrasi class Form dan Database (input user)
-├── latihan1_mahasiswa.php     # Latihan 1: Class Mahasiswa
-├── latihan2_form.php          # Latihan 2: Pengembangan Form (date, required, default, POST)
-├── latihan3_database.php      # Latihan 3: Pengujian CRUD Users dengan prepared statement
-├── latihan_produk.php         # Latihan Pengayaan A: Class Produk
-├── PERTANYAAN_PEMAHAMAN.md    # Jawaban 14 Pertanyaan Pemahaman (Bagian 13) & Latihan 3 #6
-├── README.md                  # Dokumentasi lengkap praktikum
-├── class/
-│   ├── Database.php           # Class library koneksi & CRUD (users, artikel, kategori)
-│   └── Form.php               # Class library pembuat form HTML dinamis
-├── module/
-│   ├── artikel/
-│   │   ├── index.php          # Daftar artikel dari database
-│   │   ├── tambah.php         # Form tambah artikel + validasi & insert DB
-│   │   ├── ubah.php           # Form ubah artikel + update DB
-│   │   └── hapus.php          # Hapus artikel berdasarkan ID
-│   └── kategori/
-│       ├── index.php          # Daftar kategori dari database
-│       ├── tambah.php         # Form tambah kategori + insert DB
-│       ├── ubah.php           # Form ubah kategori + update DB
-│       └── hapus.php          # Hapus kategori berdasarkan ID
-└── template/
-    ├── header.php             # Layout pembuka HTML dan pemanggilan sidebar
-    ├── sidebar.php            # Navigasi menu Artikel & Kategori
-    └── footer.php             # Layout penutup HTML dan footer
-```
-
-### Tanggung Jawab Tiap Komponen Utama
-
-| Bagian | Tanggung Jawab |
-| :--- | :--- |
-| `index.php` | Gerbang utama aplikasi (*front controller*) dan pengelola *routing whitelist*. |
-| `config.php` | Menyimpan konfigurasi host, username, password, dan nama database. |
-| `class/` | Menyimpan *class library* (`Form.php` dan `Database.php`) yang dapat digunakan kembali. |
-| `module/` | Menyimpan halaman CRUD yang dikelompokkan per modul (`artikel/` dan `kategori/`). |
-| `template/` | Menyimpan komponen tata letak bersama (`header.php`, `sidebar.php`, `footer.php`). |
-| `.htaccess` | Mengarahkan permintaan URL non-file/non-folder ke `index.php/$1`. |
-
----
 
 ## 4. Penjelasan Fitur dan Kode
 
@@ -148,26 +83,5 @@ File latihan & praktik langsung:
 
 ---
 
-## 7. Langkah Pengujian
 
-1. Uji seluruh file OOP dasar (`mobil.php`, `latihan1_mahasiswa.php`, `latihan_produk.php`).
-2. Uji form dinamis pada `form_input.php` dan `latihan2_form.php` (pastikan checkbox multi-nilai, date, dan default select/textarea tampil dan tercetak ulang dengan aman).
-3. Uji koneksi dan CRUD users pada `koneksi.php`, `tambah_pengguna.php`, dan `latihan3_database.php`.
-4. Uji aplikasi modular:
-   - Tambah kategori di `/lab10_php_oop/kategori/tambah`, ubah, dan hapus di `/lab10_php_oop/kategori/index`.
-   - Tambah artikel di `/lab10_php_oop/artikel/tambah` (termasuk uji karakter tanda kutip `'` pada judul/isi), verifikasi tampil di `/lab10_php_oop/artikel/index`, ubah melalui `/lab10_php_oop/artikel/ubah?id=...`, lalu uji hapus.
-   - Uji `/lab10_php_oop/admin/rahasia` dan pastikan tampil `404 - Modul atau halaman tidak ditemukan`.
 
----
-
-## 8. Kendala dan Solusi
-
-| Gejala / Kendala | Kemungkinan Penyebab | Solusi |
-| :--- | :--- | :--- |
-| **Class not found** | File class belum dimuat atau path salah | Gunakan `require_once __DIR__ . '/class/NamaClass.php';`. |
-| **Cannot redeclare class** | File class dimuat berulang | Gunakan `require_once`. |
-| **Koneksi database gagal** | Konfigurasi `config.php` salah atau MySQL mati | Periksa `config.php` dan aktifkan service MySQL. |
-| **Unknown table/column** | Skema SQL belum diimpor | Jalankan ulang `database.sql` pada database `latihan_oop`. |
-| **Headers already sent saat redirect** | Output HTML sudah dikirim sebelum `header("Location: ...")` | Gunakan `ob_start()` di awal `index.php`. |
-| **404 dari router** | Route belum terdaftar pada `$routes` | Daftarkan pasangan `modul/halaman` di array `$routes` pada `index.php`. |
-| **`.htaccess` tidak bekerja** | `mod_rewrite` / `AllowOverride All` mati atau nama folder berbeda | Aktifkan `mod_rewrite`, set `AllowOverride All`, dan pastikan folder bernama `lab10_php_oop`. |
