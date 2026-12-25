@@ -26,3 +26,12 @@ INSERT INTO kategori (nama_kategori) VALUES
 ('Teknologi'),
 ('Pemrograman'),
 ('Umum');
+
+-- Praktikum 11: Autentikasi dan Manajemen Sesi
+-- Jalankan sekali pada tabel users (email sudah UNIQUE dari definisi tabel di atas)
+ALTER TABLE users
+    ADD COLUMN password_hash VARCHAR(255) NOT NULL,
+    ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'user';
+
+-- Pengayaan role: jadikan akun uji sebagai admin (setelah registrasi akun tersebut)
+-- UPDATE users SET role = 'admin' WHERE email = 'admin@example.com';
